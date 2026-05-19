@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produce First ERP · 21 renders del MVP</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #FAFAF7;
+  padding: 40px 20px;
+  color: #2A2A2A;
+}
+.container { max-width: 1100px; margin: 0 auto; }
+h1 {
+  font-size: 32px;
+  color: #2E5E3E;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.subtitle { color: #5A5A5A; margin-bottom: 32px; font-size: 14px; }
+.section {
+  background: white;
+  border: 1px solid #E8E5DD;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.section h2 {
+  font-size: 18px;
+  color: #2E5E3E;
+  margin-bottom: 4px;
+}
+.section .desc { color: #6B6B6B; font-size: 13px; margin-bottom: 16px; }
+.renders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.render-card {
+  display: block;
+  padding: 14px 16px;
+  background: #F5F1E8;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #2A2A2A;
+  transition: all 0.15s;
+  border-left: 3px solid #2E5E3E;
+}
+.render-card:hover {
+  background: #E8F0E4;
+  transform: translateX(2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.render-card .id {
+  font-size: 11px;
+  color: #2E5E3E;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.render-card .name {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.render-card .desc-small { font-size: 12px; color: #6B6B6B; }
+.footer {
+  text-align: center;
+  color: #9B9B9B;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #E8E5DD;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Produce First ERP · 21 renders del MVP</h1>
+<p class="subtitle">Especificación visual del ERP custom AI-first · click en cualquier render para abrir</p>
+
+<div class="section">
+  <h2>Tier 1 · Pantallas CFO (3)</h2>
+  <p class="desc">Vista del fundador/CFO: dashboard ejecutivo, flujo de caja, pagos viernes con AI</p>
+  <div class="renders">
+    <a href="R01_dashboard_cfo.html" class="render-card">
+      <div class="id">R1</div>
+      <div class="name">Dashboard ejecutivo CFO</div>
+      <div class="desc-small">KPIs operativos + alertas AI + rankings</div>
+    </a>
+    <a href="R02_flujo_caja_12sem.html" class="render-card">
+      <div class="id">R2</div>
+      <div class="name">Flujo de caja proyectado 12 sem</div>
+      <div class="desc-small">Configurable + what-if + AI propone acciones</div>
+    </a>
+    <a href="R03_pagos_viernes.html" class="render-card">
+      <div class="id">R3</div>
+      <div class="name">Pagos viernes con priorización AI</div>
+      <div class="desc-small">AI sugiere + CFO confirma + plantilla SPEI</div>
+    </a>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Tier 2 · Productor + Cliente (5)</h2>
+  <p class="desc">Portales transparentes: cliente captura, productor consulta, agrónomo visita</p>
+  <div class="renders">
+    <a href="R04_portal_cliente_en.html" class="render-card">
+      <div class="id">R4</div>
+      <div class="name">Portal cliente USA (en inglés)</div>
+      <div class="desc-small">Captura liquidación + tracking + quejas</div>
+    </a>
+    <a href="R05_portal_productor.html" class="render-card">
+      <div class="id">R5</div>
+      <div class="name">Portal productor móvil</div>
+      <div class="desc-small">Saldo + P&L + NDVI + quejas con foto</div>
+    </a>
+    <a href="R06_calculadora_pl_productor.html" class="render-card">
+      <div class="id">R6</div>
+      <div class="name">Calculadora P&L productor</div>
+      <div class="desc-small">Por lote/sector + transparencia descuentos</div>
+    </a>
+    <a href="R07_app_agronomo.html" class="render-card">
+      <div class="id">R7</div>
+      <div class="name">App móvil agrónomo</div>
+      <div class="desc-small">Visitas + liberación + checklist + foto</div>
+    </a>
+    <a href="Bonus_market_intelligence.html" class="render-card">
+      <div class="id">Bonus</div>
+      <div class="name">Market Intelligence FOB McAllen</div>
+      <div class="desc-small">Precios diarios + sentimiento mercado</div>
+    </a>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Tier 3 · Pantallas operativas (3)</h2>
+  <p class="desc">Operación diaria: planificador semanal, satelitales, tracking embarques</p>
+  <div class="renders">
+    <a href="R08_planificador_ai_v3.html" class="render-card">
+      <div class="id">R8</div>
+      <div class="name">Planificador AI v3 (4 pasos)</div>
+      <div class="desc-small">Proyección + camiones + transportistas + proformas</div>
+    </a>
+    <a href="R09_ndvi_clima.html" class="render-card">
+      <div class="id">R9</div>
+      <div class="name">NDVI satelital + clima</div>
+      <div class="desc-small">Sentinel-2 + 4 acciones recomendadas AI</div>
+    </a>
+    <a href="R10_detalle_embarque.html" class="render-card">
+      <div class="id">R10</div>
+      <div class="name">Detalle embarque</div>
+      <div class="desc-small">Tracking + temperatura + P&L estimado</div>
+    </a>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Pre-temporada (6)</h2>
+  <p class="desc">Planeación pre-temporada: ventas, catálogos, AI genera programas, semilla, material</p>
+  <div class="renders">
+    <a href="PT01_planeacion_ventas.html" class="render-card">
+      <div class="id">PT-1</div>
+      <div class="name">Planeación ventas</div>
+      <div class="desc-small">Matriz cliente × producto + ha equivalentes</div>
+    </a>
+    <a href="PT02A_catalogos_estandar.html" class="render-card">
+      <div class="id">PT-2A</div>
+      <div class="name">Catálogos estándar</div>
+      <div class="desc-small">Inputs para AI: productos + productores</div>
+    </a>
+    <a href="PT02B_ai_genera_programas.html" class="render-card">
+      <div class="id">PT-2B</div>
+      <div class="name">AI genera 12 programas</div>
+      <div class="desc-small">247 posturas escalonadas en 8 segundos</div>
+    </a>
+    <a href="PT02C_programa_individual_jav.html" class="render-card">
+      <div class="id">PT-2C</div>
+      <div class="name">Programa individual JAV</div>
+      <div class="desc-small">Formato Excel real PF · 38 posturas</div>
+    </a>
+    <a href="PT03_calendario_semilla.html" class="render-card">
+      <div class="id">PT-3</div>
+      <div class="name">Calendario inverso semilla</div>
+      <div class="desc-small">OCs escalonadas pre-temporada</div>
+    </a>
+    <a href="PT04_plan_material.html" class="render-card">
+      <div class="id">PT-4</div>
+      <div class="name">Plan material empaque</div>
+      <div class="desc-small">22 SKUs · 3 olas escalonadas</div>
+    </a>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Transversales (4)</h2>
+  <p class="desc">Cerebro analítico: prospectador, Analytics maestro, comparadores con breakeven</p>
+  <div class="renders">
+    <a href="C17_chatbot_prospectador.html" class="render-card">
+      <div class="id">C17</div>
+      <div class="name">Chatbot prospectador 24/7</div>
+      <div class="desc-small">Reduce costos transporte + empaque</div>
+    </a>
+    <a href="A1_analytics_dashboard_maestro.html" class="render-card">
+      <div class="id">A1</div>
+      <div class="name">Analytics dashboard maestro</div>
+      <div class="desc-small">Rankings + insights AI + 5 oportunidades</div>
+    </a>
+    <a href="A2_comparador_cliente_vivo.html" class="render-card">
+      <div class="id">A2</div>
+      <div class="name">Comparador cliente vs cliente</div>
+      <div class="desc-small">Vivo · spread precio + zona geográfica</div>
+    </a>
+    <a href="A3_comparador_breakeven.html" class="render-card">
+      <div class="id">A3</div>
+      <div class="name">Comparador con breakeven productor</div>
+      <div class="desc-small">Detecta clientes donde productor pierde</div>
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+Produce First · ERP custom AI-first · 21 renders MVP · Mayo 2026 · Documento confidencial
+</div>
+
+</div>
+</body>
+</html>

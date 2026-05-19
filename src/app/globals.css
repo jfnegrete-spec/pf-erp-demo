@@ -1,26 +1,121 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand */
+  --color-primary: #2E5E3E;
+  --color-primary-light: #4A8A5E;
+  --color-primary-dark: #1F4329;
+  --color-secondary: #5A5A5A;
+  --color-accent: #8B7355;
+
+  /* Backgrounds */
+  --color-bg: #FAFAF7;
+  --color-bg-secondary: #F5F1E8;
+  --color-bg-info: #E8F0E4;
+
+  /* States */
+  --color-success: #1F7A3D;
+  --color-success-bg: #E8F5E9;
+  --color-warning: #B8741E;
+  --color-warning-bg: #FFF4E0;
+  --color-danger: #B73B3B;
+  --color-danger-bg: #FCE4E4;
+  --color-info: #2A5A8A;
+  --color-info-bg: #EEF2F7;
+
+  /* Actors */
+  --color-ai: #7D5A8A;
+  --color-ai-bg: #F0EBF3;
+  --color-human: #4A6E8A;
+  --color-human-bg: #EEF2F7;
+  --color-client: #B8741E;
+  --color-client-bg: #FFF4E0;
+  --color-producer: #8B7355;
+  --color-producer-bg: #FBF7EF;
+  --color-automation: #1F7A3D;
+  --color-automation-bg: #E8F5E9;
+
+  /* Text + Borders */
+  --color-text: #2A2A2A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-tertiary: #9B9B9B;
+  --color-border: #D8D4C8;
+  --color-border-light: #E8E5DD;
+
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAFAF7;
+  --foreground: #2A2A2A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-border-light);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Utility helpers used across the app */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-tertiary { color: var(--color-text-tertiary); }
+.text-muted { color: var(--color-text-secondary); }
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
 }

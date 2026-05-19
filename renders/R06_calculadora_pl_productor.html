@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora P&L · Produce First ERP</title>
+<style>
+/* ===================================================================
+   CSS BASE · Produce First ERP renders
+   Diseño profesional verde corporativo
+   =================================================================== */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --color-primary: #2E5E3E;
+  --color-primary-light: #4A8A5E;
+  --color-secondary: #5A5A5A;
+  --color-accent: #8B7355;
+  --color-bg: #FAFAF7;
+  --color-bg-secondary: #F5F1E8;
+  --color-bg-info: #E8F0E4;
+  --color-bg-warning: #FFF4E0;
+  --color-bg-danger: #FCE4E4;
+  --color-bg-success: #E8F5E9;
+  --color-border: #D8D4C8;
+  --color-border-light: #E8E5DD;
+  --color-text: #2A2A2A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-tertiary: #9B9B9B;
+  --color-text-success: #1F7A3D;
+  --color-text-warning: #B8741E;
+  --color-text-danger: #B73B3B;
+  --color-text-info: #2A5A8A;
+  --bg-primary: #FFFFFF;
+  --background-secondary: #F5F1E8;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+html, body {
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  background: white;
+  min-height: 100vh;
+  box-shadow: 0 0 20px rgba(0,0,0,0.04);
+}
+
+/* === HEADER === */
+.render-header {
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.render-header .meta {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.render-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.render-header .subtitle {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+/* === KPI CARDS === */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.kpi-card .label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.kpi-card .value {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.kpi-card .sub {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.kpi-card.success { background: var(--color-bg-success); }
+.kpi-card.success .value { color: var(--color-text-success); }
+.kpi-card.warning { background: var(--color-bg-warning); }
+.kpi-card.warning .value { color: var(--color-text-warning); }
+.kpi-card.danger { background: var(--color-bg-danger); }
+.kpi-card.danger .value { color: var(--color-text-danger); }
+.kpi-card.info { background: var(--color-bg-info); }
+.kpi-card.info .value { color: var(--color-text-info); }
+
+/* === PANELES === */
+.panel {
+  background: var(--bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+}
+
+.panel h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin-bottom: 10px;
+}
+
+/* === TABLAS === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+table thead th {
+  background: var(--color-primary);
+  color: white;
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+table tbody tr:nth-child(even) {
+  background: var(--color-bg);
+}
+
+table tbody tr:hover {
+  background: var(--color-bg-info);
+}
+
+table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table .total {
+  font-weight: 600;
+  border-top: 2px solid var(--color-primary);
+  background: var(--color-bg-info) !important;
+}
+
+/* === BADGES === */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge.success { background: var(--color-bg-success); color: var(--color-text-success); }
+.badge.warning { background: var(--color-bg-warning); color: var(--color-text-warning); }
+.badge.danger { background: var(--color-bg-danger); color: var(--color-text-danger); }
+.badge.info { background: var(--color-bg-info); color: var(--color-text-info); }
+.badge.neutral { background: var(--color-bg-secondary); color: var(--color-text-secondary); }
+
+/* === BUTTONS === */
+button, .btn {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+button:hover { background: var(--color-primary-light); }
+
+button.secondary {
+  background: white;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+button.secondary:hover { background: var(--color-bg-info); }
+
+button.small { padding: 4px 10px; font-size: 11.5px; }
+
+/* === CALLOUTS === */
+.callout {
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-bg-info);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin: 14px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.callout.warning {
+  border-left-color: var(--color-text-warning);
+  background: var(--color-bg-warning);
+}
+
+.callout.danger {
+  border-left-color: var(--color-text-danger);
+  background: var(--color-bg-danger);
+}
+
+.callout.success {
+  border-left-color: var(--color-text-success);
+  background: var(--color-bg-success);
+}
+
+.callout strong { color: var(--color-primary); }
+.callout.warning strong { color: var(--color-text-warning); }
+.callout.danger strong { color: var(--color-text-danger); }
+.callout.success strong { color: var(--color-text-success); }
+
+/* === CHAT ASISTENTE GLOBAL === */
+.chat-fab {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  font-size: 18px;
+  z-index: 100;
+}
+
+/* === LISTS === */
+ul.styled, ol.styled {
+  padding-left: 22px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+ul.styled li, ol.styled li { margin-bottom: 4px; }
+
+/* === GRID HELPERS === */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+@media (max-width: 700px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .container { padding: 16px; }
+}
+
+/* === FOOTER == */
+.render-footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border-light);
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  text-align: center;
+  font-style: italic;
+}
+
+/* === TEXT === */
+p { font-size: 13px; line-height: 1.6; margin-bottom: 8px; }
+.muted { color: var(--color-text-secondary); }
+.small { font-size: 12px; }
+.bold { font-weight: 600; }
+
+/* === PROGRESS BARS === */
+.progress {
+  background: var(--color-bg-secondary);
+  border-radius: 4px;
+  height: 8px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s;
+}
+
+.progress-bar.success { background: var(--color-text-success); }
+.progress-bar.warning { background: var(--color-text-warning); }
+.progress-bar.danger { background: var(--color-text-danger); }
+
+</style>
+</head>
+<body>
+<div class="chat-fab" title="Chat asistente global">💬</div>
+<div class="container">
+
+<div class="render-header">
+  <div>
+    <div class="meta">Tier 2 · Caso AI #11</div>
+    <h1>Calculadora P&L · Lote sector 27-A</h1>
+    <div class="subtitle">Shanghai Mieu · JAV · auto-generada · recálculo automático con eventos</div>
+  </div>
+  <div><button>Editar mis costos</button></div>
+</div>
+<div class="grid-2">
+  <div class="panel">
+    <h2>Datos del lote</h2>
+    <table>
+      <tbody>
+        <tr><td>Productor</td><td><strong>JAV · La Escondida</strong></td></tr>
+        <tr><td>Sector</td><td>27-A</td></tr>
+        <tr><td>Producto</td><td>Shanghai Mieu (PETITE STAR)</td></tr>
+        <tr><td>Superficie planeada</td><td>1.16 ha</td></tr>
+        <tr><td>Superficie real</td><td>0.77 ha</td></tr>
+        <tr><td>Fecha siembra</td><td>03-oct-2025</td></tr>
+        <tr><td>Fecha cosecha teórica</td><td>12-nov-2025</td></tr>
+        <tr><td>Rendimiento ficha técnica</td><td>1,500 cj/ha</td></tr>
+        <tr><td>Cajas esperadas</td><td>1,155 cj</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Resultado proyectado</h2>
+    <div class="kpi-card success" style="margin-bottom: 10px;">
+      <div class="label">Margen estimado productor</div>
+      <div class="value">+$3,840 USD</div>
+      <div class="sub">$4,987 USD/ha · arriba del promedio</div>
+    </div>
+    <div class="kpi-card info">
+      <div class="label">Tu margen vs promedio</div>
+      <div class="value">+7%</div>
+      <div class="sub">$4,987 vs $4,660 promedio otros productores</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Cálculo de P&L · transparencia total</h2>
+  <table>
+    <thead><tr><th>Concepto</th><th class="num">USD/cj</th><th class="num">Total lote</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Precio venta proyectado</strong></td><td class="num">$13.40</td><td class="num">$15,477</td></tr>
+      <tr><td colspan="3" class="bold" style="background: var(--color-bg-secondary);">Descuentos PF (pass-through detallados)</td></tr>
+      <tr><td>− Comisión PF 10%</td><td class="num">−$1.34</td><td class="num">−$1,548</td></tr>
+      <tr><td>− Material empaque (caja + etiqueta)</td><td class="num">−$3.12</td><td class="num">−$3,604</td></tr>
+      <tr><td>− Enfriamiento maquila</td><td class="num">−$1.00</td><td class="num">−$1,155</td></tr>
+      <tr><td>− Logística GTO-McAllen</td><td class="num">−$2.66</td><td class="num">−$3,072</td></tr>
+      <tr><td>− Aduana MX + USA + fito + IS</td><td class="num">−$0.95</td><td class="num">−$1,097</td></tr>
+      <tr class="total"><td><strong>Precio neto productor</strong></td><td class="num">$4.33</td><td class="num">$5,001</td></tr>
+      <tr><td colspan="3" class="bold" style="background: var(--color-bg-secondary);">Costos productor (editable por ti)</td></tr>
+      <tr><td>Semilla (PETITE STAR · Takii)</td><td class="num">$0.85</td><td class="num">$982</td></tr>
+      <tr><td>Fertilización</td><td class="num">$0.62</td><td class="num">$716</td></tr>
+      <tr><td>Mano de obra</td><td class="num">$1.12</td><td class="num">$1,294</td></tr>
+      <tr><td>Fumigación</td><td class="num">$0.42</td><td class="num">$485</td></tr>
+      <tr><td>Cosecha</td><td class="num">$0.48</td><td class="num">$554</td></tr>
+      <tr class="total"><td><strong>Margen productor</strong></td><td class="num">$0.84</td><td class="num">+$3,840</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout success">
+  <strong>Insight AI:</strong> Tu fumigación está 18% sobre baseline ficha técnica. Si optimizas a baseline ($0.36/cj), ganarías +$250 USD/ha adicional este lote.
+</div>
+
+<div class="callout">
+  <strong>Eventos recientes que modificaron este P&L:</strong> NDVI bajó 7% sem pasada (puede afectar rendimiento final), liquidación CAM-512 capturada (actualizó precio proyectado de $13.20 a $13.40), TC USD/MXN estable.
+</div>
+
+<div class="render-footer">
+Produce First · ERP custom AI-first · Render R6 · Mayo 2026
+</div>
+</div>
+</body>
+</html>
